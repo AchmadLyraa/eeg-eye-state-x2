@@ -1,0 +1,256 @@
+{
+  "mode": "penuh",
+  "sumber_mask_ga": "ga_result_penuh.json",
+  "ruang_pencarian": {
+    "seq_len": {
+      "min": 5,
+      "max": 40,
+      "tipe": "bulat"
+    },
+    "units": {
+      "min": 8,
+      "max": 96,
+      "tipe": "bulat"
+    },
+    "dropout": {
+      "min": 0.0,
+      "max": 0.5,
+      "tipe": "nyata"
+    },
+    "log10_lr": {
+      "min": -4.0,
+      "max": -2.0,
+      "tipe": "nyata (skala log)"
+    }
+  },
+  "swarm_config": {
+    "n_partikel": 6,
+    "n_iter": 6,
+    "w_awal": 0.9,
+    "w_akhir": 0.4,
+    "c1": 1.5,
+    "c2": 1.5,
+    "vmax": 0.25,
+    "n_runs": 3
+  },
+  "eval_config": {
+    "batch": 128,
+    "epochs": 12,
+    "patience": 3
+  },
+  "hp_default": {
+    "seq_len": 20,
+    "units": 32,
+    "dropout": 0.2,
+    "log10_lr": -3.0,
+    "lr": 0.001
+  },
+  "C": {
+    "nama": "PSO + LSTM (14 channel)",
+    "mask": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "channel": [
+      "AF3",
+      "F7",
+      "F3",
+      "FC5",
+      "T7",
+      "P7",
+      "O1",
+      "O2",
+      "P8",
+      "T8",
+      "FC6",
+      "F4",
+      "F8",
+      "AF4"
+    ],
+    "hyperparameter": {
+      "seq_len": 8,
+      "units": 46,
+      "dropout": 0.25,
+      "log10_lr": -2.45,
+      "lr": 0.0035481338923357532
+    },
+    "f1_val": 0.7114308553157475,
+    "fitness": 0.28856914468425254,
+    "seed_run_terbaik": 42,
+    "f1_val_default": 0.56900993743099,
+    "statistik_f1_antar_run": {
+      "max": 0.7114,
+      "mean": 0.6939,
+      "std": 0.0155
+    },
+    "per_run": [
+      {
+        "seed": 42,
+        "fitness_1_F1": 0.28856914468425254,
+        "F1_val": 0.7114308553157475,
+        "seq_len": 8,
+        "units": 46,
+        "dropout": 0.25,
+        "log10_lr": -2.45,
+        "lr": 0.0035481338923357532
+      },
+      {
+        "seed": 43,
+        "fitness_1_F1": 0.3181996086105675,
+        "F1_val": 0.6818003913894325,
+        "seq_len": 14,
+        "units": 55,
+        "dropout": 0.32,
+        "log10_lr": -3.41,
+        "lr": 0.0003890451449942805
+      },
+      {
+        "seed": 44,
+        "fitness_1_F1": 0.3115501519756839,
+        "F1_val": 0.6884498480243161,
+        "seq_len": 9,
+        "units": 39,
+        "dropout": 0.23,
+        "log10_lr": -2.83,
+        "lr": 0.0014791083881682072
+      }
+    ]
+  },
+  "D": {
+    "nama": "GA + PSO + LSTM (channel hasil GA)",
+    "mask": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "channel": [
+      "P7",
+      "O1",
+      "O2",
+      "P8",
+      "FC6",
+      "AF4"
+    ],
+    "hyperparameter": {
+      "seq_len": 40,
+      "units": 95,
+      "dropout": 0.38,
+      "log10_lr": -3.05,
+      "lr": 0.0008912509381337459
+    },
+    "f1_val": 0.8542669584245076,
+    "fitness": 0.14573304157549238,
+    "seed_run_terbaik": 44,
+    "f1_val_default": 0.8316737790422001,
+    "statistik_f1_antar_run": {
+      "max": 0.8543,
+      "mean": 0.8441,
+      "std": 0.0101
+    },
+    "per_run": [
+      {
+        "seed": 42,
+        "fitness_1_F1": 0.15604395604395604,
+        "F1_val": 0.843956043956044,
+        "seq_len": 26,
+        "units": 64,
+        "dropout": 0.37,
+        "log10_lr": -3.04,
+        "lr": 0.0009120108393559096
+      },
+      {
+        "seed": 43,
+        "fitness_1_F1": 0.16586433260393874,
+        "F1_val": 0.8341356673960613,
+        "seq_len": 25,
+        "units": 70,
+        "dropout": 0.29,
+        "log10_lr": -3.07,
+        "lr": 0.0008511380382023768
+      },
+      {
+        "seed": 44,
+        "fitness_1_F1": 0.14573304157549238,
+        "F1_val": 0.8542669584245076,
+        "seq_len": 40,
+        "units": 95,
+        "dropout": 0.38,
+        "log10_lr": -3.05,
+        "lr": 0.0008912509381337459
+      }
+    ]
+  },
+  "uji_kestabilan": [
+    {
+      "konfigurasi": "default, 14 channel (acuan A)",
+      "jumlah_channel": 14,
+      "F1_seed42": 0.56900993743099,
+      "F1_mean": 0.6148089430063887,
+      "F1_std": 0.050025414504668464,
+      "F1_per_seed": [
+        0.6685,
+        0.6065,
+        0.5695
+      ]
+    },
+    {
+      "konfigurasi": "PSO, 14 channel (C)",
+      "jumlah_channel": 14,
+      "F1_seed42": 0.7114308553157475,
+      "F1_mean": 0.6726417654074348,
+      "F1_std": 0.014460080282189765,
+      "F1_per_seed": [
+        0.6744,
+        0.6574,
+        0.6861
+      ]
+    },
+    {
+      "konfigurasi": "default, channel GA (acuan B)",
+      "jumlah_channel": 6,
+      "F1_seed42": 0.8316737790422001,
+      "F1_mean": 0.8077928529824921,
+      "F1_std": 0.04682983903874264,
+      "F1_per_seed": [
+        0.8218,
+        0.846,
+        0.7556
+      ]
+    },
+    {
+      "konfigurasi": "PSO, channel GA (D)",
+      "jumlah_channel": 6,
+      "F1_seed42": 0.8542669584245076,
+      "F1_mean": 0.821739539643041,
+      "F1_std": 0.03332273194630382,
+      "F1_per_seed": [
+        0.8036,
+        0.8602,
+        0.8014
+      ]
+    }
+  ]
+}

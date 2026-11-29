@@ -1,0 +1,127 @@
+{
+  "mode": "penuh",
+  "model_sumber": "eksperimen D seed 42",
+  "jendela_perclos_detik": 2.0,
+  "baris_pemanasan": 255,
+  "skor_min_maks_teoretis": [
+    19.37956810631229,
+    80.62043189368771
+  ],
+  "f1_test_lstm_tidak_berubah": 0.13333333333333333,
+  "crosstab_status_vs_label": [
+    {
+      "status fuzzy": "Awake",
+      "terbuka": 1320,
+      "tertutup": 46
+    },
+    {
+      "status fuzzy": "Transition",
+      "terbuka": 303,
+      "tertutup": 2
+    },
+    {
+      "status fuzzy": "Drowsiness Indication",
+      "terbuka": 236,
+      "tertutup": 46
+    }
+  ],
+  "skor_per_label": [
+    {
+      "label": "terbuka",
+      "count": 1859,
+      "mean": 32.26480943133023,
+      "std": 19.89329638835776,
+      "min": 19.37956810631229,
+      "max": 80.62043189368771
+    },
+    {
+      "label": "tertutup",
+      "count": 94,
+      "mean": 47.92547710056065,
+      "std": 27.477948659119104,
+      "min": 19.37956810631229,
+      "max": 80.49893154414242
+    }
+  ],
+  "tunda_blok_tertutup": [
+    {
+      "mulai_detik": 1.59375,
+      "durasi_detik": 0.40625,
+      "tunda_LSTM_detik": null,
+      "tunda_fuzzy_Drowsiness_detik": null,
+      "mencapai_Drowsiness": false
+    },
+    {
+      "mulai_detik": 11.2890625,
+      "durasi_detik": 0.5625,
+      "tunda_LSTM_detik": 0.0625,
+      "tunda_fuzzy_Drowsiness_detik": 0.0625,
+      "mencapai_Drowsiness": true
+    },
+    {
+      "mulai_detik": 17.0859375,
+      "durasi_detik": 0.1640625,
+      "tunda_LSTM_detik": 0.0,
+      "tunda_fuzzy_Drowsiness_detik": 0.0,
+      "mencapai_Drowsiness": true
+    }
+  ],
+  "kestabilan": [
+    {
+      "sumber_status": "Kelas LSTM saja (terbuka/tertutup)",
+      "pergantian": 25.0,
+      "per_menit": 98.31029185867897
+    },
+    {
+      "sumber_status": "Status dari prob saja (ambang keras 0.35/0.65)",
+      "pergantian": 47.0,
+      "per_menit": 184.82334869431645
+    },
+    {
+      "sumber_status": "Status Fuzzy (prob + perclos)",
+      "pergantian": 42.0,
+      "per_menit": 165.16129032258067
+    }
+  ],
+  "porsi_waktu": [
+    {
+      "status": "Awake",
+      "validation": 0.307731694828469,
+      "test": 0.699436763952893
+    },
+    {
+      "status": "Transition",
+      "validation": 0.09062980030721966,
+      "test": 0.15616999487967229
+    },
+    {
+      "status": "Drowsiness Indication",
+      "validation": 0.6016385048643114,
+      "test": 0.1443932411674347
+    }
+  ],
+  "sensitivitas_jendela_validation": [
+    {
+      "jendela_detik": 1.0,
+      "pergantian_status": 13,
+      "drowsiness_saat_mata_terbuka": 0.24796380090497738,
+      "drowsiness_saat_mata_tertutup": 0.9610655737704918,
+      "awake_saat_mata_terbuka": 0.6235294117647059
+    },
+    {
+      "jendela_detik": 2.0,
+      "pergantian_status": 10,
+      "drowsiness_saat_mata_terbuka": 0.20880245649948823,
+      "drowsiness_saat_mata_tertutup": 0.9948770491803278,
+      "awake_saat_mata_terbuka": 0.6151484135107472
+    },
+    {
+      "jendela_detik": 4.0,
+      "pergantian_status": 6,
+      "drowsiness_saat_mata_terbuka": 0.013869625520110958,
+      "drowsiness_saat_mata_tertutup": 0.9948770491803278,
+      "awake_saat_mata_terbuka": 0.7198335644937587
+    }
+  ],
+  "catatan": "Dataset tidak memiliki label kantuk; evaluasi fuzzy bersifat deskriptif. Parameter fuzzy ditetapkan sebelum melihat hasil. Bukan alat diagnosis medis."
+}

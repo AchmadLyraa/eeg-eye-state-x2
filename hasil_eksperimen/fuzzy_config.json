@@ -1,0 +1,105 @@
+{
+  "mf_input": {
+    "Rendah": [
+      "trap",
+      0.0,
+      0.0,
+      0.2,
+      0.5
+    ],
+    "Sedang": [
+      "tri",
+      0.2,
+      0.5,
+      0.8
+    ],
+    "Tinggi": [
+      "trap",
+      0.5,
+      0.8,
+      1.0,
+      1.0
+    ]
+  },
+  "mf_output": {
+    "Awake": [
+      "trap",
+      0.0,
+      0.0,
+      25.0,
+      50.0
+    ],
+    "Transition": [
+      "tri",
+      25.0,
+      50.0,
+      75.0
+    ],
+    "Drowsiness Indication": [
+      "trap",
+      50.0,
+      75.0,
+      100.0,
+      100.0
+    ]
+  },
+  "aturan": [
+    [
+      "Rendah",
+      "Rendah",
+      "Awake"
+    ],
+    [
+      "Rendah",
+      "Sedang",
+      "Awake"
+    ],
+    [
+      "Rendah",
+      "Tinggi",
+      "Transition"
+    ],
+    [
+      "Sedang",
+      "Rendah",
+      "Transition"
+    ],
+    [
+      "Sedang",
+      "Sedang",
+      "Transition"
+    ],
+    [
+      "Sedang",
+      "Tinggi",
+      "Drowsiness Indication"
+    ],
+    [
+      "Tinggi",
+      "Rendah",
+      "Transition"
+    ],
+    [
+      "Tinggi",
+      "Sedang",
+      "Drowsiness Indication"
+    ],
+    [
+      "Tinggi",
+      "Tinggi",
+      "Drowsiness Indication"
+    ]
+  ],
+  "operator_and": "min",
+  "agregasi": "max",
+  "defuzzifikasi": "centroid",
+  "grid_keluaran": [
+    0.0,
+    100.0,
+    401
+  ],
+  "jendela_perclos_detik": 2.0,
+  "threshold": 0.5,
+  "fs": 128,
+  "keputusan": "derajat tertinggi pada skor; seri -> status lebih berat"
+}

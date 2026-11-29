@@ -1,0 +1,88 @@
+{
+  "mode": "penuh",
+  "mask": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1
+  ],
+  "channel_terpilih": [
+    "P7",
+    "O1",
+    "O2",
+    "P8",
+    "FC6",
+    "AF4"
+  ],
+  "fitness": 0.8264688748899275,
+  "f1_val": 0.8316737790422001,
+  "jumlah_channel": 6,
+  "seed_run_terbaik": 43,
+  "fitness_semua_channel": 0.5448507462686567,
+  "f1_val_semua_channel": 0.5559701492537313,
+  "eval_config": {
+    "seq_len": 20,
+    "units": 32,
+    "dropout": 0.2,
+    "lr": 0.001,
+    "batch": 128,
+    "epochs": 10,
+    "patience": 2
+  },
+  "alpha": 0.98,
+  "min_feat": 2,
+  "ga_config": {
+    "pop_size": 10,
+    "n_gen": 8,
+    "p_cx": 0.8,
+    "indpb": 0.08,
+    "tournament": 3,
+    "elitism": 2,
+    "n_runs": 3
+  },
+  "statistik_antar_run": {
+    "fitness": {
+      "max": 0.8265,
+      "mean": 0.7787,
+      "std": 0.0553
+    },
+    "F1_val": {
+      "max": 0.8317,
+      "mean": 0.7834,
+      "std": 0.0576
+    }
+  },
+  "per_run": [
+    {
+      "seed": 42,
+      "fitness": 0.7915321002461966,
+      "F1_val": 0.7989394608926205,
+      "jumlah_channel": 8,
+      "channel": "AF3, T7, P7, O1, P8, FC6, F4, AF4"
+    },
+    {
+      "seed": 43,
+      "fitness": 0.8264688748899275,
+      "F1_val": 0.8316737790422001,
+      "jumlah_channel": 6,
+      "channel": "P7, O1, O2, P8, FC6, AF4"
+    },
+    {
+      "seed": 44,
+      "fitness": 0.7180943198721834,
+      "F1_val": 0.719629772464327,
+      "jumlah_channel": 5,
+      "channel": "AF3, F3, O1, F4, AF4"
+    }
+  ]
+}

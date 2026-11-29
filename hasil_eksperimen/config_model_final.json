@@ -1,0 +1,54 @@
+{
+  "sumber": "eksperimen D, D_42, dipilih dari F1 validation",
+  "model_asal": "model_D_s42.keras",
+  "fitur": [
+    "AF3",
+    "F7",
+    "F3",
+    "FC5",
+    "T7",
+    "P7",
+    "O1",
+    "O2",
+    "P8",
+    "T8",
+    "FC6",
+    "F4",
+    "F8",
+    "AF4"
+  ],
+  "mask": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1
+  ],
+  "channel": [
+    "P7",
+    "O1",
+    "O2",
+    "P8",
+    "FC6",
+    "AF4"
+  ],
+  "hyperparameter": {
+    "seq_len": 40,
+    "units": 95,
+    "dropout": 0.38,
+    "lr": 0.0008912509381337459
+  },
+  "threshold": 0.5,
+  "scaler_file": "scaler.joblib",
+  "model_file": "model_final.keras",
+  "f1_val": 0.8542669584245076
+}
