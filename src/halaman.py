@@ -103,7 +103,7 @@ def overview():
         b.metric('Mata tertutup', f"{df[cfg['target']].mean() * 100:.1f}%")
 
     st.subheader('Arsitektur hybrid')
-     dot = r"""
+    dot = r"""
     digraph G {
       rankdir=TB; nodesep=0.35; ranksep=0.8; pad=0.1;
       graph [bgcolor="transparent"];
