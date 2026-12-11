@@ -103,14 +103,30 @@ def overview():
         b.metric('Mata tertutup', f"{df[cfg['target']].mean() * 100:.1f}%")
 
     st.subheader('Arsitektur hybrid')
-    dot = ('digraph G { rankdir=LR; node [shape=box, style="rounded,filled", fillcolor="#EAF1FB", fontsize=11]; '
-           'a [label="Dataset UCI\\nEEG Eye State"]; '
-           'b [label="Preprocessing\\noutlier, split kronologis,\\nscaler, window"]; '
-           'c [label="GA\\nseleksi channel"]; d [label="PSO\\nhyperparameter LSTM"]; '
-           'e [label="LSTM\\nprobabilitas tertutup"]; '
-           'f [label="Fuzzy\\nAwake / Transition /\\nDrowsiness"]; g [label="Dashboard\\nStreamlit"]; '
-           'a -> b -> c -> d -> e -> f -> g; }')
-    st.graphviz_chart(dot)
+    dot = r"""
+    digraph G {
+      rankdir=TB; nodesep=0.5; ranksep=0.9; pad=0.2;
+      graph [bgcolor="transparent"];
+      node [shape=box, style="rounded,filled", fillcolor="#EAF1FB", color="#4C78A8",
+            fontname="Helvetica", fontsize=22, penwidth=2, margin="0.3,0.2",
+            width=3.0, height=1.2];
+      edge [color="#4C78A8", penwidth=2.5, arrowsize=1.2];
+      a [label="1. Dataset UCI\nEEG Eye State"];
+      b [label="2. Preprocessing\noutlier, split kronologis,\nscaler, window"];
+      c [label="3. GA\nseleksi channel"];
+      d [label="4. PSO\nhyperparameter LSTM"];
+      e [label="5. LSTM\nprobabilitas tertutup"];
+      f [label="6. Fuzzy\nAwake / Transition /\nDrowsiness"];
+      g [label="7. Dashboard\nStreamlit"];
+      { rank=same; a; b; c; d; }
+      { rank=same; g; f; e; }
+      a -> b -> c -> d;
+      d -> e;
+      g -> f [dir=back];
+      f -> e [dir=back];
+    }
+    """
+    st.graphviz_chart(dot, width="stretch")
 
     st.subheader('Ringkasan hasil (test set)')
     d_row = perb.loc['D']
