@@ -235,6 +235,30 @@ def ga():
     k2.subheader('Evaluasi fitness (LSTM kecil)')
     k2.dataframe(tabel_dict(ev))
     st.latex(r'\text{fitness} = \alpha \cdot F1_{val} + (1-\alpha)\left(1 - \frac{k}{14}\right)')
+    with st.expander('Penjelasan rumus fitness'):
+        st.markdown(
+            '| Simbol | Artinya |\n'
+            '|---|---|\n'
+            '| **fitness** | Nilai satu kandidat channel di GA. Makin tinggi, makin menang |\n'
+            '| **α (alpha)** | Bobot F1. Sisanya (1 − α) menjadi bobot bonus channel sedikit |\n'
+            '| **F1_val** | Skor F1 LSTM di validation dengan channel kandidat itu |\n'
+            '| **k** | Jumlah channel yang dipakai kandidat |\n'
+            '| **14** | Total semua channel EEG |\n'
+            '| **1 − k/14** | Bonus hemat channel: makin sedikit channel, makin besar bonusnya |\n'
+        )
+        alpha_ = float(r['alpha'])
+        f1_ = float(r['f1_val'])
+        k_ = int(r['jumlah_channel'])
+        bagian_f1 = alpha_ * f1_
+        bagian_bonus = (1 - alpha_) * (1 - k_ / len(fitur))
+        st.markdown(
+            f'**Contoh dari hasil terbaik** (α = {alpha_:g}, F1 validation = {f1_:.4f}, k = {k_}):\n\n'
+            f'- Bagian F1: {alpha_:g} × {f1_:.4f} = **{bagian_f1:.4f}**\n'
+            f'- Bagian bonus: {1 - alpha_:.2f} × (1 − {k_}/{len(fitur)}) = **{bagian_bonus:.4f}**\n'
+            f'- Total fitness = **{bagian_f1 + bagian_bonus:.4f}**'
+        )
+        st.caption('F1 adalah penentu utama. Bonus channel sengaja kecil dan hanya berfungsi sebagai '
+                   'pemecah seri: kalau dua kandidat F1-nya hampir sama, yang channel-nya lebih sedikit menang.')
 
     st.subheader('Chromosome terbaik dan hasil seleksi')
     st.dataframe(pd.DataFrame([r['mask']], columns=fitur, index=['gene (1 = dipakai)']))
