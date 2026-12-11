@@ -108,7 +108,7 @@ def overview():
       rankdir=TB; nodesep=0.35; ranksep=0.8; pad=0.1;
       graph [bgcolor="transparent"];
       node [shape=box, style="rounded,filled", fillcolor="#EAF1FB", color="#4C78A8",
-            fontname="Helvetica", fontsize=50, penwidth=2.5, margin="0.25,0.2",
+            fontname="Helvetica", fontsize=15, penwidth=2.5, margin="0.25,0.2",
             width=2.2, height=1.5];
       edge [color="#4C78A8", penwidth=3, arrowsize=1.3];
       a [label="1. Dataset UCI\nEEG Eye State"];
